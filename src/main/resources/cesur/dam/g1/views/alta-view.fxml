@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="620.0" prefWidth="960.0" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cesur.dam.g1.controllers.AltaController">
+    <center>
+        <VBox spacing="12.0">
+            <children>
+                <Label styleClass="title" text="Nuevo vehículo" />
+            <Label styleClass="texto-gris" text="Los campos marcados con * son obligatorios." />
+            <GridPane hgap="16.0" maxWidth="700.0" vgap="12.0">
+              <columnConstraints>
+                <ColumnConstraints hgrow="NEVER" minWidth="10.0" prefWidth="240.0" />
+                <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="100.0" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+              </rowConstraints>
+               <children>
+                  <Label text="Matrícula *" />
+                  <Label text="Tipo *" GridPane.rowIndex="1" />
+                  <Label text="Fecha de matriculación" GridPane.rowIndex="2" />
+                  <Label text="Propietario *" GridPane.rowIndex="3" />
+                  <Label text="Teléfono" GridPane.rowIndex="4" />
+                  <TextField fx:id="txtMatricula" promptText="Ej. 1234ABC" GridPane.columnIndex="1" />
+                  <TextField fx:id="txtPropietario" promptText="Nombre y apellidos" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <TextField fx:id="txtTelefono" promptText="Solo números" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  <ComboBox fx:id="cbTipo" maxWidth="1.7976931348623157E308" prefWidth="150.0" promptText="Elige un tipo" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <DatePicker fx:id="dpFecha" maxWidth="1.7976931348623157E308" promptText="Elige una fecha" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+               </children>
+            </GridPane>
+            <Label fx:id="lblError" styleClass="aviso" text="Mensaje de error" visible="false" />
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <Button cancelButton="true" mnemonicParsing="false" onAction="#cancelar" styleClass="button-secundario" text="Cancelar" />
+                  <Region prefHeight="10.0" prefWidth="10.0" HBox.hgrow="ALWAYS" />
+                  <Button defaultButton="true" mnemonicParsing="false" onAction="#guardar" text="Guardar" />
+               </children>
+            </HBox>
+            </children>
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+        </VBox>
+    </center>
+   <top>
+      <HBox alignment="CENTER_LEFT" styleClass="header" BorderPane.alignment="CENTER">
+         <children>
+            <ImageView fitHeight="56.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../img/logo.png" />
+               </image>
+            </ImageView>
+            <Region prefHeight="10.0" prefWidth="10.0" HBox.hgrow="ALWAYS" />
+            <Label styleClass="alumno" text="Juan Antonio Díaz Castro" />
+         </children>
+      </HBox>
+   </top>
+</BorderPane>

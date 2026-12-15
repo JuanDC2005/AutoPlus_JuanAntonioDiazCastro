@@ -40,6 +40,8 @@
             <HBox alignment="CENTER_LEFT" spacing="12.0">
                <children>
                   <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#eliminar" text="Eliminar" />
+                  <Region prefHeight="10.0" prefWidth="10.0" HBox.hgrow="ALWAYS" />
+                  <Button mnemonicParsing="false" onAction="#nuevoVehiculo" styleClass="button-destacado" text="+ Nuevo vehículo" />
                </children>
             </HBox>
             </children>

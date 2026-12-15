@@ -1,6 +1,7 @@
 package cesur.dam.g1.controllers;
 
 import cesur.dam.g1.AppG1;
+import cesur.dam.g1.common.SceneNavigator;
 import cesur.dam.g1.models.Vehiculo;
 import cesur.dam.g1.service.TallerService;
 import javafx.beans.property.SimpleStringProperty;
@@ -94,6 +95,11 @@ public class MainController implements Initializable {
             filtrar();
             actualizarResumen();
         }
+    }
+
+    @FXML
+    public void nuevoVehiculo(ActionEvent actionEvent) {
+        SceneNavigator.navigateToInjection("alta-view.fxml", "Taller AutoPlus - Nuevo vehículo");
     }
 
     private void actualizarResumen() {

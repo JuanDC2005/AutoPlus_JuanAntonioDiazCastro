@@ -31,6 +31,19 @@ public class TallerService {
         return resultado;
     }
 
+    public boolean existeMatricula(String matricula) {
+        for (Vehiculo v : vehiculoRepo.findAll()) {
+            if (v.getMatricula().equalsIgnoreCase(matricula)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public Vehiculo altaVehiculo(Vehiculo vehiculo) {
+        return vehiculoRepo.save(vehiculo);
+    }
+
     public void bajaVehiculo(Vehiculo vehiculo) {
         vehiculoRepo.delete(vehiculo);
     }
