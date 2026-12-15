@@ -11,6 +11,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -29,6 +30,14 @@ public class MainController implements Initializable {
     private TableView<Vehiculo> table;
     @FXML
     private Button btnEliminar;
+    @FXML
+    private Label lblTurismos;
+    @FXML
+    private Label lblFurgonetas;
+    @FXML
+    private Label lblMotos;
+    @FXML
+    private Label lblTotal;
     @FXML
     private TableColumn<Vehiculo, String> cMatricula;
     @FXML
@@ -60,6 +69,7 @@ public class MainController implements Initializable {
                 btnEliminar.setDisable(newSelection == null));
 
         filtrar();
+        actualizarResumen();
     }
 
     @FXML
@@ -82,7 +92,15 @@ public class MainController implements Initializable {
         if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
             service.bajaVehiculo(vehiculo);
             filtrar();
+            actualizarResumen();
         }
+    }
+
+    private void actualizarResumen() {
+        lblTurismos.setText("Turismos: " + service.contarPorTipo("Turismo"));
+        lblFurgonetas.setText("Furgonetas: " + service.contarPorTipo("Furgoneta"));
+        lblMotos.setText("Motos: " + service.contarPorTipo("Moto"));
+        lblTotal.setText(String.format("%.2f €", service.totalFacturado()));
     }
 
     private void filtrar() {

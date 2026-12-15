@@ -1,5 +1,6 @@
 package cesur.dam.g1.service;
 
+import cesur.dam.g1.models.Reparacion;
 import cesur.dam.g1.models.Vehiculo;
 import cesur.dam.g1.repository.VehiculoRepository;
 
@@ -32,5 +33,25 @@ public class TallerService {
 
     public void bajaVehiculo(Vehiculo vehiculo) {
         vehiculoRepo.delete(vehiculo);
+    }
+
+    public int contarPorTipo(String tipo) {
+        int contador = 0;
+        for (Vehiculo v : vehiculoRepo.findAll()) {
+            if (v.getTipo().equals(tipo)) {
+                contador++;
+            }
+        }
+        return contador;
+    }
+
+    public double totalFacturado() {
+        double total = 0;
+        for (Vehiculo v : vehiculoRepo.findAll()) {
+            for (Reparacion r : v.getReparaciones()) {
+                total += r.getImporte();
+            }
+        }
+        return total;
     }
 }
