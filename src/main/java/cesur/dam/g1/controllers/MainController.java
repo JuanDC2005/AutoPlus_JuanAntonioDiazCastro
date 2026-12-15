@@ -1,6 +1,7 @@
 package cesur.dam.g1.controllers;
 
 import cesur.dam.g1.AppG1;
+import cesur.dam.g1.common.AppContext;
 import cesur.dam.g1.common.SceneNavigator;
 import cesur.dam.g1.models.Vehiculo;
 import cesur.dam.g1.service.TallerService;
@@ -31,6 +32,8 @@ public class MainController implements Initializable {
     private TableView<Vehiculo> table;
     @FXML
     private Button btnEliminar;
+    @FXML
+    private Button btnFicha;
     @FXML
     private Label lblTurismos;
     @FXML
@@ -66,8 +69,17 @@ public class MainController implements Initializable {
         cbTipo.valueProperty().addListener((observable, oldValue, newValue) -> filtrar());
 
         btnEliminar.setDisable(true);
-        table.getSelectionModel().selectedItemProperty().addListener((observable, oldSelection, newSelection) ->
-                btnEliminar.setDisable(newSelection == null));
+        btnFicha.setDisable(true);
+        table.getSelectionModel().selectedItemProperty().addListener((observable, oldSelection, newSelection) -> {
+            btnEliminar.setDisable(newSelection == null);
+            btnFicha.setDisable(newSelection == null);
+        });
+
+        table.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2 && table.getSelectionModel().getSelectedItem() != null) {
+                verFicha(null);
+            }
+        });
 
         filtrar();
         actualizarResumen();
@@ -95,6 +107,16 @@ public class MainController implements Initializable {
             filtrar();
             actualizarResumen();
         }
+    }
+
+    @FXML
+    public void verFicha(ActionEvent actionEvent) {
+        Vehiculo vehiculo = table.getSelectionModel().getSelectedItem();
+        if (vehiculo == null) {
+            return;
+        }
+        AppContext.getInstance().put("vehiculo", vehiculo);
+        SceneNavigator.navigateToInjection("ficha-view.fxml", "Taller AutoPlus - Ficha del vehículo");
     }
 
     @FXML
