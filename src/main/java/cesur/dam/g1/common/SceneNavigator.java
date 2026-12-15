@@ -2,6 +2,7 @@ package cesur.dam.g1.common;
 
 import cesur.dam.g1.AppG1;
 import cesur.dam.g1.controllers.MainController;
+import cesur.dam.g1.service.TallerService;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -12,6 +13,8 @@ public class SceneNavigator {
 
     private static Stage stage;
 
+    private static final TallerService service = new TallerService();
+
     public static void setStage(Stage stage) {
         SceneNavigator.stage = stage;
     }
@@ -21,7 +24,7 @@ public class SceneNavigator {
 
         fxmlLoader.setControllerFactory(type -> {
             switch (fxml) {
-                case "main-view.fxml": return new MainController();
+                case "main-view.fxml": return new MainController(service);
             }
             throw new IllegalArgumentException("Vista no soportada: " + fxml);
         });
