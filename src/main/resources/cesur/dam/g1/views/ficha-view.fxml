@@ -2,9 +2,11 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -28,6 +30,14 @@
                   <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                </columnResizePolicy>
             </TableView>
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <DatePicker fx:id="dpNuevaFecha" />
+                  <TextField fx:id="txtMotivo" HBox.hgrow="ALWAYS" />
+                  <TextField fx:id="txtImporte" prefWidth="120.0" />
+                  <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#registrar" styleClass="button-destacado" text="Registrar" />
+               </children>
+            </HBox>
             <HBox alignment="CENTER_LEFT" spacing="12.0">
                <children>
                   <Button cancelButton="true" mnemonicParsing="false" onAction="#volver" styleClass="button-secundario" text="Volver" />

@@ -48,6 +48,10 @@ public class TallerService {
         vehiculoRepo.delete(vehiculo);
     }
 
+    public Reparacion registrarReparacion(Vehiculo vehiculo, Reparacion reparacion) {
+        return vehiculoRepo.saveReparacion(vehiculo, reparacion);
+    }
+
     public int contarPorTipo(String tipo) {
         int contador = 0;
         for (Vehiculo v : vehiculoRepo.findAll()) {
