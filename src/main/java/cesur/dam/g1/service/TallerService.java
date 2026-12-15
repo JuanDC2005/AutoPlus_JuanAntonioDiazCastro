@@ -3,11 +3,13 @@ package cesur.dam.g1.service;
 import cesur.dam.g1.models.Vehiculo;
 import cesur.dam.g1.repository.VehiculoRepository;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class TallerService {
 
     public static final List<String> TIPOS = List.of("Turismo", "Furgoneta", "Moto");
+    public static final String TODOS = "Todos";
 
     private final VehiculoRepository vehiculoRepo;
 
@@ -15,7 +17,16 @@ public class TallerService {
         this.vehiculoRepo = new VehiculoRepository();
     }
 
-    public List<Vehiculo> listarVehiculos() {
-        return vehiculoRepo.findAll();
+    public List<Vehiculo> buscarVehiculos(String texto, String tipo) {
+        String busqueda = texto == null ? "" : texto.trim().toUpperCase();
+        List<Vehiculo> resultado = new ArrayList<>();
+        for (Vehiculo v : vehiculoRepo.findAll()) {
+            boolean coincideMatricula = v.getMatricula().toUpperCase().contains(busqueda);
+            boolean coincideTipo = tipo == null || tipo.equals(TODOS) || v.getTipo().equals(tipo);
+            if (coincideMatricula && coincideTipo) {
+                resultado.add(v);
+            }
+        }
+        return resultado;
     }
 }

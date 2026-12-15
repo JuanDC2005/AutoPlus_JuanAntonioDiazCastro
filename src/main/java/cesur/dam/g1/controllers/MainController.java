@@ -5,14 +5,20 @@ import cesur.dam.g1.service.TallerService;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 
 import java.net.URL;
 import java.util.ResourceBundle;
 
 public class MainController implements Initializable {
 
+    @FXML
+    private TextField txtBuscar;
+    @FXML
+    private ComboBox<String> cbTipo;
     @FXML
     private TableView<Vehiculo> table;
     @FXML
@@ -34,6 +40,18 @@ public class MainController implements Initializable {
         cTipo.setCellValueFactory(row -> new SimpleStringProperty(row.getValue().getTipo()));
         cPropietario.setCellValueFactory(row -> new SimpleStringProperty(row.getValue().getPropietario()));
 
-        table.getItems().addAll(service.listarVehiculos());
+        cbTipo.getItems().add(TallerService.TODOS);
+        cbTipo.getItems().addAll(TallerService.TIPOS);
+        cbTipo.getSelectionModel().selectFirst();
+
+        txtBuscar.textProperty().addListener((observable, oldValue, newValue) -> filtrar());
+        cbTipo.valueProperty().addListener((observable, oldValue, newValue) -> filtrar());
+
+        filtrar();
+    }
+
+    private void filtrar() {
+        table.getItems().clear();
+        table.getItems().addAll(service.buscarVehiculos(txtBuscar.getText(), cbTipo.getValue()));
     }
 }

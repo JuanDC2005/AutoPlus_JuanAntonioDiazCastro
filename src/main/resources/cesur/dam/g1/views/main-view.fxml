@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -16,6 +18,13 @@
         <VBox spacing="12.0">
             <children>
                 <Label styleClass="title" text="Vehículos del taller" />
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <TextField fx:id="txtBuscar" prefWidth="320.0" promptText="Buscar por matrícula..." />
+                  <Label text="Tipo:" />
+                  <ComboBox fx:id="cbTipo" prefWidth="150.0" />
+               </children>
+            </HBox>
             <TableView fx:id="table" VBox.vgrow="ALWAYS">
               <columns>
                 <TableColumn fx:id="cMatricula" prefWidth="75.0" text="Matrícula" />
