@@ -29,4 +29,8 @@ public class TallerService {
         }
         return resultado;
     }
+
+    public void bajaVehiculo(Vehiculo vehiculo) {
+        vehiculoRepo.delete(vehiculo);
+    }
 }

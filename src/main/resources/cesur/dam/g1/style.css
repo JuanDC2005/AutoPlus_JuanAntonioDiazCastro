@@ -2,6 +2,12 @@
     -fx-font-family: "Segoe UI";
     -fx-font-size: 14pt;
     -fx-background-color: #F4F6F9;
+    -fx-accent: #F5B700;
+    -fx-focus-color: #F5B700;
+    -fx-faint-focus-color: transparent;
+    -fx-selection-bar: #F5B700;
+    -fx-selection-bar-non-focused: #F5B700;
+    -fx-selection-bar-text: #1F3A5F;
 }
 
 .header {

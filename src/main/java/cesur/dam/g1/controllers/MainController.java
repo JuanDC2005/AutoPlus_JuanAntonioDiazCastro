@@ -1,16 +1,22 @@
 package cesur.dam.g1.controllers;
 
+import cesur.dam.g1.AppG1;
 import cesur.dam.g1.models.Vehiculo;
 import cesur.dam.g1.service.TallerService;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
 import java.net.URL;
+import java.util.Optional;
 import java.util.ResourceBundle;
 
 public class MainController implements Initializable {
@@ -21,6 +27,8 @@ public class MainController implements Initializable {
     private ComboBox<String> cbTipo;
     @FXML
     private TableView<Vehiculo> table;
+    @FXML
+    private Button btnEliminar;
     @FXML
     private TableColumn<Vehiculo, String> cMatricula;
     @FXML
@@ -47,7 +55,34 @@ public class MainController implements Initializable {
         txtBuscar.textProperty().addListener((observable, oldValue, newValue) -> filtrar());
         cbTipo.valueProperty().addListener((observable, oldValue, newValue) -> filtrar());
 
+        btnEliminar.setDisable(true);
+        table.getSelectionModel().selectedItemProperty().addListener((observable, oldSelection, newSelection) ->
+                btnEliminar.setDisable(newSelection == null));
+
         filtrar();
+    }
+
+    @FXML
+    public void eliminar(ActionEvent actionEvent) {
+        Vehiculo vehiculo = table.getSelectionModel().getSelectedItem();
+        if (vehiculo == null) {
+            return;
+        }
+
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Eliminar vehículo");
+        alert.setHeaderText("¿Eliminar el vehículo " + vehiculo.getMatricula() + "?");
+        alert.setContentText("Propietario: " + vehiculo.getPropietario()
+                + "\nSe borrarán también sus " + vehiculo.getReparaciones().size() + " reparaciones."
+                + "\nEsta acción no se puede deshacer.");
+        alert.getDialogPane().getStylesheets().add(AppG1.class.getResource("style.css").toExternalForm());
+        alert.initOwner(table.getScene().getWindow());
+
+        Optional<ButtonType> respuesta = alert.showAndWait();
+        if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
+            service.bajaVehiculo(vehiculo);
+            filtrar();
+        }
     }
 
     private void filtrar() {

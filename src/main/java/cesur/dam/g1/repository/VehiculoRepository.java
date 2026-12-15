@@ -27,6 +27,10 @@ public class VehiculoRepository {
         return vehiculo;
     }
 
+    public void delete(Vehiculo vehiculo) {
+        vehiculos.remove(vehiculo);
+    }
+
     public Reparacion saveReparacion(Vehiculo vehiculo, Reparacion reparacion) {
         reparacion.setId(siguienteIdReparacion++);
         vehiculo.addReparacion(reparacion);
